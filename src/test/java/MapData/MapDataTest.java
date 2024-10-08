@@ -11,6 +11,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test class uses Lausanne map data
+ *
+ * Aktuell überschreibt diese Testklasse die Werte der Lausanne Map Data
+ * Muss noch angepasst werden
  */
 
 class MapDataTest {
