@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.stream.Stream;
 
 public class MapData {
@@ -21,6 +22,14 @@ public class MapData {
     public MapData() throws Exception {
         createNodeList();
         createAdjList();
+    }
+
+    public Map<String, GPS> getNodes() {
+        return nodeList;
+    }
+
+    public Map<String, ArrayList<Destination>> getAdjacencyList() {
+        return adjList;
     }
 
     //Method to create adjacency list
