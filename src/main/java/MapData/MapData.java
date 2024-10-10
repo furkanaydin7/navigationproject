@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 public class MapData {
-    public record GPS(Integer e, Integer n) {}//Store GPS coordinates from edges. Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
+    public record GPS(Integer east, Integer north) {}//Store GPS coordinates from edges. Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
     public record Destination(String node, Double distance) {}//Store distance from edges. Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
 
     //current use of Lausanne Data

@@ -8,7 +8,7 @@ public class MapTest {
             // Print node list
             System.out.println("Node List:");
             MapData.nodeList.forEach((node, gps) ->
-                    System.out.println(node + ", " + gps.e() + ", " + gps.n()));
+                    System.out.println(node + ", " + gps.east() + ", " + gps.north()));
 
             // Print the adjList
             System.out.println("\nAdjacency List:");
