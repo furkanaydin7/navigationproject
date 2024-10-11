@@ -37,8 +37,8 @@ class MapDataTest {
 
         // Check coordinates
         MapData.GPS gpsA = MapData.nodeList.get("A");
-        assertEquals(2537889, gpsA.e(), "Node A should have East coordinate 2537889");
-        assertEquals(1151463, gpsA.n(), "Node A should have North coordinate 1151463");
+        assertEquals(2537889, gpsA.east(), "Node A should have East coordinate 2537889");
+        assertEquals(1151463, gpsA.north(), "Node A should have North coordinate 1151463");
     }
 
     @Test
