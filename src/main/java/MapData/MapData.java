@@ -13,8 +13,8 @@ public class MapData {
     public record Destination(String node, Double distance) {}//Store distance from edges. Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
 
     //current use of Lausanne Data
-    private static final String nodeFile = "src/main/java/MapData/mapData_Lausanne/Nodes.csv";
-    private static final String edgeFile = "src/main/java/MapData/mapData_Lausanne/Edges.csv";
+    private static final String nodeFile = "src/main/java/MapData/ZNodes 1.csv";
+    private static final String edgeFile = "src/main/java/MapData/ZEdges 1.csv";
     static final HashMap<String, ArrayList<Destination>> adjList = new HashMap<>();//Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
     static final HashMap<String, GPS> nodeList = new HashMap<>();//Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
 

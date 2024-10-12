@@ -24,7 +24,7 @@ public class BestFirst {
         }
         adjList = data.getAdjacencyList();
         nodeList = data.getNodes();
-        Path path = bestFirst("A", "W");
+        Path path = bestFirst("Lausanne1b", "Lausanne2c");
         printPath(path.nodes);
     }
 
