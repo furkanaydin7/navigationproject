@@ -1,24 +1,23 @@
 package MapData;
 
+import java.util.ArrayList;
+import java.util.Map;
+
 public class MapTest {
-    public static void main(String[] args) {
-        try {
-            MapData mapData = new MapData();
+    public static void main(String[] args) throws Exception {
+        MapData mapData = new MapData();
 
-            // Print node list
-            System.out.println("Node List:");
-            MapData.nodeList.forEach((node, gps) ->
-                    System.out.println(node + ", " + gps.east() + ", " + gps.north()));
+        Map<String, MapData.GPS> nodes = mapData.getNodes();
+        for (String node : nodes.keySet()) {
+            MapData.GPS gps = nodes.get(node);
+            System.out.println(node + ": (" + gps.east() + "," + gps.north()+ ")");
+        }
 
-            // Print the adjList
-            System.out.println("\nAdjacency List:");
-            MapData.adjList.forEach((startNode, destinations) -> {
-                destinations.forEach(dest ->
-                        System.out.println(startNode + ", " + dest.node() + ", " + dest.distance()));
-            });
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-            e.printStackTrace();
+        System.out.println("=========================");
+
+        Map<String, ArrayList<MapData.Destination>> edges = mapData.getAdjacencyList();
+        for (String node : edges.keySet()) {
+            edges.get(node).forEach( d -> System.out.println(node + " -> " + d.node() + " (" + d.distance() + ")"));
         }
     }
 }

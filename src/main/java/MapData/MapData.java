@@ -8,59 +8,68 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Stream;
 
+/**
+ * Read in map data and create two data structures:
+ * - A list of nodes with their GPS coordinates
+ * - An adjacency list, mapping nodes to an ArrayList of all possible definitions.
+ *
+ * Note that all edges are assumed to be bidirectional. Also, for simplicity, node names
+ * are strings. These data structures may not be the most efficient, but they should be
+ * easy to understand and use.
+ */
 public class MapData {
-    public record GPS(Integer east, Integer north) {}//Store GPS coordinates from edges. Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
-    public record Destination(String node, Double distance) {}//Store distance from edges. Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
+    private static final String EdgeFile = "src/main/java/MapData/ZEdges 1.csv";
+    private static final String NodeFile = "src/main/java/MapData/ZNodes 1.csv";
+    private static final Map<String, ArrayList<Destination>> adjacencyList = new HashMap<>();
+    private static final Map<String, GPS> nodes = new HashMap<>();
 
-    //current use of Lausanne Data
-    private static final String nodeFile = "src/main/java/MapData/ZNodes 1.csv";
-    private static final String edgeFile = "src/main/java/MapData/ZEdges 1.csv";
-    static final HashMap<String, ArrayList<Destination>> adjList = new HashMap<>();//Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
-    static final HashMap<String, GPS> nodeList = new HashMap<>();//Source: Lecture "Search algorithms" from Prof. Dr. Bradley Richards (04-10-2024)
+    /**
+     * Simple class for GPS coordinates
+     */
+    public record GPS(Integer east, Integer north) { };
 
-    //MapData Constructor
+    /**
+     * Simple class for edge destinations
+     */
+    public record Destination(String node, double distance) { };
+
+    /**
+     * Not nice - if anything goes wrong, we throw an exception
+     */
     public MapData() throws Exception {
-        createNodeList();
-        createAdjList();
+        createNodes();
+        createAdjacencyList();
     }
 
     public Map<String, GPS> getNodes() {
-        return nodeList;
+        return nodes;
     }
 
     public Map<String, ArrayList<Destination>> getAdjacencyList() {
-        return adjList;
+        return adjacencyList;
     }
 
-    //Method to create adjacency list
-    private void createAdjList() throws Exception {
-        File file = new File(edgeFile);
-        try (Stream<String> lines = Files.lines(Paths.get(file.toURI()))) {
-            lines.map(line -> line.split(";"))
-                    .filter(a -> a.length >= 3)
-                    .forEach(a -> {
-                        String startNode = a[0];
-                        String endNode = a[1];
-                        Double distance = Double.parseDouble(a[2].trim());
-
-                        adjList.computeIfAbsent(startNode, k -> new ArrayList<>())
-                                .add(new Destination(endNode, distance));
-                    });
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-            e.printStackTrace();
-        }
+    private void createNodes() throws Exception {
+        File file = new File(NodeFile); // See Readme.txt !!!
+        Files.lines(Paths.get(file.toURI())).map(line -> line.split(";")).forEach(a -> nodes.put(a[0], new GPS(Integer.parseInt(a[1]), Integer.parseInt(a[2]))));
     }
 
-    //Method to create node list
-    private void createNodeList() throws Exception {
-        File file = new File(nodeFile);
-        try (Stream<String> lines = Files.lines(Paths.get(file.toURI()))) {
-            lines.map(line -> line.split(";"))
-                    .forEach(a -> nodeList.put(a[0], new GPS(Integer.parseInt(a[1].trim()), Integer.parseInt(a[2].trim()))));
-        } catch (Exception e) {
-            System.out.println( e.getMessage());
-            e.printStackTrace();
+    private void createAdjacencyList() throws Exception {
+        File file = new File(EdgeFile); // See Readme.txt !!!
+        Files.lines(Paths.get(file.toURI())).map(line -> line.split(";")).forEach(
+                a -> {
+                    addDestination(a[0], a[1], a[2]);
+                    addDestination(a[1], a[0], a[2]);
+                }
+        );
+    }
+
+    private void addDestination(String from, String to, String dist) {
+        ArrayList<Destination> destinations = adjacencyList.get(from);
+        if (destinations == null) {
+            destinations = new ArrayList<Destination>();
+            adjacencyList.put(from, destinations);
         }
+        destinations.add(new Destination(to, Double.parseDouble(dist)));
     }
 }
