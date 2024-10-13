@@ -22,7 +22,7 @@ public class AStar {
         }
         adjList = data.getAdjacencyList();
         nodeList = data.getNodes();
-        List<String> path = aStar("Lausanne1a", "Lausanne1y");
+        List<String> path = aStar("Suhr7", "Suhr13");
         printPath(path);
     }
 
