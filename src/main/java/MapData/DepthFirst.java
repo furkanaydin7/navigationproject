@@ -67,6 +67,10 @@ public class DepthFirst {
     }
 
     private static boolean haveBeenThere(ArrayList<String> path, String where) {
-        return path.contains(where);
+        boolean found = false;
+        for (String node : path) {
+            found = found || node.equals(where);
+        }
+        return found;
     }
 }
