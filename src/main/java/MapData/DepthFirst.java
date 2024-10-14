@@ -10,7 +10,9 @@ public class DepthFirst {
 
     public static void main(String[] args) {
         initMapData();
+        System.out.println(System.nanoTime());
         ArrayList<Character> path = depthFirst('B', 'G');
+        System.out.println(System.nanoTime());
         printPath(path);
     }
 

@@ -24,7 +24,9 @@ public class BestFirst {
         }
         adjList = data.getAdjacencyList();
         nodeList = data.getNodes();
+        System.out.println(System.nanoTime());
         Path path = bestFirst("Suhr7", "Suhr13");
+        System.out.println(System.nanoTime());
         printPath(path.nodes);
     }
 
