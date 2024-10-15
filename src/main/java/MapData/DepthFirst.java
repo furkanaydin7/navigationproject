@@ -18,7 +18,7 @@ public class DepthFirst {
         }
 
         long startTime = System.nanoTime(); // Start time
-        ArrayList<String> path = depthFirst("Suhr7", "Suhr13");
+        ArrayList<String> path = depthFirst("Suhr1", "Münchenstein/Heiligholzstrasse/2");
         long endTime = System.nanoTime(); // End time
 
         long duration = (endTime - startTime);
