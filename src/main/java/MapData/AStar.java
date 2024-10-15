@@ -22,9 +22,13 @@ public class AStar {
         }
         adjList = data.getAdjacencyList();
         nodeList = data.getNodes();
-        System.out.println(System.nanoTime());
+
+        long startTime = System.nanoTime(); // Start time
         List<String> path = aStar("Suhr7", "Suhr13");
-        System.out.println(System.nanoTime());
+        long endTime = System.nanoTime(); // End time
+
+        long duration = (endTime - startTime);
+        System.out.println("Dauer: " + duration + " Nanosekunden");
         printPath(path);
     }
 

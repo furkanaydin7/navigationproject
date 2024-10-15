@@ -15,7 +15,13 @@ public class BreadthFirst {
             System.err.println("Error initializing map data: " + e.getMessage());
             return;
         }
+
+        long startTime = System.nanoTime(); // Start time
         ArrayList<String> path = breadthFirst("Suhr7", "Suhr11");
+        long endTime = System.nanoTime(); // End time
+
+        long duration = (endTime - startTime);
+        System.out.println("Dauer: " + duration + " Nanosekunden");
         printPath(path);
     }
 

@@ -17,9 +17,12 @@ public class DepthFirst {
             return;
         }
 
-        System.out.println(System.nanoTime());
+        long startTime = System.nanoTime(); // Start time
         ArrayList<String> path = depthFirst("Suhr7", "Suhr13");
-        System.out.println(System.nanoTime());
+        long endTime = System.nanoTime(); // End time
+
+        long duration = (endTime - startTime);
+        System.out.println("Dauer: " + duration + " Nanosekunden");
         printPath(path);
     }
 
