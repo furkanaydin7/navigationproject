@@ -24,7 +24,7 @@ public class AStar {
         nodeList = data.getNodes();
 
         long startTime = System.nanoTime(); // Start time
-        List<String> path = aStar("Suhr1", "Münchenstein/Heiligholzstrasse/2");
+        List<String> path = aStar("Lausanne1z", "Basel/Falknerstrasse/1");
         long endTime = System.nanoTime(); // End time
 
         long duration = (endTime - startTime);
