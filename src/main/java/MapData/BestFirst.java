@@ -4,11 +4,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
 
+/**
+ * Teile dieses Codes wurden aus dem Kurs-Repository "https://gitlab.fhnw.ch/bradley.richards/wi_softwareengineering_2023" verwendet.
+ */
 public class BestFirst {
 
     /**
-     * We use an inner class "Path" because our paths not only contain a list of nodes visited,
-     * and also a heuristic value: how close is the last node to the final goal?
+     * Wir verwenden eine innere Klasse "Path", da unsere Pfade nicht nur eine Liste besuchter Knoten enthalten,
+     * sondern auch einen heuristischen Wert: Wie nah ist der letzte Knoten am endgültigen Ziel?
      */
     private record Path(ArrayList<String> nodes, long distanceToGoal) {};
 
@@ -25,36 +28,41 @@ public class BestFirst {
         adjList = data.getAdjacencyList();
         nodeList = data.getNodes();
 
-        long startTime = System.nanoTime(); // Start time
-        Path path = bestFirst("Lausanne1z", "Basel/Falknerstrasse/1");
-        long endTime = System.nanoTime(); // End time
+        long startTime = System.nanoTime(); // Start Zeit
+        Path path = bestFirst("Lausanne1z", "Basel/Falknerstrasse/1");//Pfad: Start - Ziel (manuell zu ändern)
+        long endTime = System.nanoTime(); // End Zeit
 
+        //Berechnung der Runtime
         long duration = (endTime - startTime);
         System.out.println("Dauer: " + duration + " Nanosekunden");
         printPath(path.nodes);
     }
 
+    /**
+     * Methode zum Ausgeben des Pfades
+     */
     private static void printPath(ArrayList<String> path) {
         System.out.print("Final solution: ");
         for (String node : path) System.out.printf("%s ", node);
         System.out.println();
     }
 
+    /**
+     * Methode zur Implementierung des Best-First-Algorithmus.
+     * @param start - Der Startknoten.
+     * @param end - Der Zielknoten.
+     * @return Der Pfad vom Start zum Ziel als Objekt der Klasse Path
+     */
     private static Path bestFirst(String start, String end) {
-        // Create path list and add a starting path to the list
         ArrayList<Path> paths = new ArrayList<>();
         ArrayList<String> startingNodeList = new ArrayList<>(Arrays.asList(start));
-        paths.add(new Path(startingNodeList, distanceBetween(start, end))); // Add starting path to list
+        paths.add(new Path(startingNodeList, distanceBetween(start, end)));
 
         boolean solutionFound = false;
         while (!solutionFound && paths.size() > 0) {
-            // Find the path whose end-node is closest to our goal
-            // Remove this path from the list, and use it for the next step
             int bestIndex = bestPath(paths, end);
             Path oldPath = paths.remove(bestIndex);
 
-            // Extend it in all possible ways, adding each new path to the end of the list
-            // Omit any paths that would re-visit an old node
             ArrayList<String> oldNodes = oldPath.nodes;
             String lastNode = oldNodes.get(oldNodes.size() - 1);
             ArrayList<MapData.Destination> connectedNodes = adjList.get(lastNode);
@@ -65,7 +73,7 @@ public class BestFirst {
                     paths.add(new Path(newNodes, distanceBetween(d.node(), end)));
                     if (d.node().equals(end)) {
                         solutionFound = true;
-                        break; // Otherwise continue searching
+                        break;
                     }
                 }
             }
@@ -73,9 +81,11 @@ public class BestFirst {
         return paths.size() == 0 ? null : paths.get(paths.size() - 1);
     }
 
-    /**
-     * We assume that the list of paths is not empty. Find the path whose end-node is
-     * closest to the goal
+     /**
+     * Methode zur Ermittlung des besten Pfades in der Liste, basierend auf der geringsten Distanz zum Ziel.
+     * @param paths - Liste der aktuell bekannten Pfade.
+     * @param goal - Der Zielknoten.
+     * @return Der Index des Pfades mit der geringsten Distanz zum Ziel.
      */
     private static int bestPath(ArrayList<Path> paths, String goal) {
         int bestPath = 0;
@@ -90,10 +100,10 @@ public class BestFirst {
     }
 
     /**
-     * Return the distance between the end-node of the path and the stated goal.
-     * We calculate X*X + Y*Y, but we do not bother with the square root. Why?
-     * Because calculating the square-root i s slow, and doesn't change anything
-     * for this heuristic. So we really return the *square* of the distance.
+     * Methode zur Berechnung der heuristischen Distanz zwischen einem gegebenen Knoten und dem Zielknoten.
+     * @param node - Der Startknoten.
+     * @param goal - Der Zielknoten.
+     * @return Die heuristische Distanz zwischen dem Knoten und dem Ziel.
      */
     private static long distanceBetween(String node, String goal) {
         MapData.GPS lastPos = nodeList.get(node);

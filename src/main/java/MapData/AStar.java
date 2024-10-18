@@ -2,14 +2,19 @@ package MapData;
 
 import java.util.*;
 
+/**
+ * Teile dieses Codes wurden aus dem Kurs-Repository "https://gitlab.fhnw.ch/bradley.richards/wi_softwareengineering_2023" von Bradley Richards verwendet.
+ */
+
 public class AStar {
 
     /**
-     * We use an inner class "Path" because our paths not only contain a list of nodes visited,
-     * and also a heuristic value: how close is the last node to the final goal?
+     * Wir verwenden eine innere Klasse "Path", da unsere Pfade nicht nur eine Liste besuchter Knoten enthalten,
+     * sondern auch einen heuristischen Wert: Wie nah ist der letzte Knoten am endgültigen Ziel?
      */
     private record Path(ArrayList<String> nodes, double distanceSoFar, double distanceToGoal) {};
 
+    //Listen für Knoten und Verbindungen
     private static Map<String, ArrayList<MapData.Destination>> adjList;
     private static Map<String, MapData.GPS> nodeList;
 
@@ -23,15 +28,17 @@ public class AStar {
         adjList = data.getAdjacencyList();
         nodeList = data.getNodes();
 
-        long startTime = System.nanoTime(); // Start time
-        List<String> path = aStar("Lausanne1z", "Basel/Falknerstrasse/1");
-        long endTime = System.nanoTime(); // End time
+        long startTime = System.nanoTime(); // Start Zeit
+        List<String> path = aStar("Lausanne1z", "Basel/Falknerstrasse/1");//Pfad: Start - Ziel (manuell zu ändern)
+        long endTime = System.nanoTime(); // End Zeit
 
+        //Berechnung der Runtime
         long duration = (endTime - startTime);
         System.out.println("Dauer: " + duration + " Nanosekunden");
         printPath(path);
     }
 
+    //Methode zum Ausgeben des Pfades
     private static void printPath(List<String> path) {
         System.out.print("Final solution: ");
         for (String node : path) System.out.printf("%s ", node);
@@ -39,11 +46,10 @@ public class AStar {
     }
 
     /**
-     * We use an inner class that - for a given node - represents the state of a node in our current search.
-     * This contains the name of the node,, the distance travelled so far, the heuristic
-     * distance to Goal, and the previous node in the path that arrived at this node (with
-     * the named distance). Note that a node may be reachable by many paths, but we only
-     * retain the information for the path (previous node) that produces the smalled distance.
+     * Klasse, die den Zustand eines Knotens während der Suche darstellt.
+     * Sie speichert die bisher vom Startknoten zurückgelegte Distanz, die heuristische Distanz zum Ziel
+     * und den vorherigen Knoten auf dem Pfad, der zu diesem aktuellen Knoten führt.
+     * Dies hilft, den optimalen Pfad am Ende zu rekonstruieren.
      */
     private static class NodeInfo {
         double distanceSoFar;
@@ -57,27 +63,22 @@ public class AStar {
         }
     }
 
-    /**
-     * The class above is used in a map, where the key is the name of the node.
-     */
     private static Map<String, NodeInfo> searchInfo = new HashMap<>();
 
-    /**
-     * This is the list of nodes that we need to expand
-     */
     private static ArrayList<String> queue = new ArrayList<>();
 
+    /**
+     * Methode zur Implementierung des Algorithmus
+     * @param start - Der Startknoten
+     * @param end - Der Zielknoten
+     * @return Liste der Knoten, die den optimalen Pfad vom Start zum Ziel darstellen
+     */
     private static List<String> aStar(String start, String end) {
-        // Initialize the search-info with the start node
         searchInfo.put(start, new NodeInfo(0, distanceBetween(start, end), null));
-        // Initialize the queue
         queue.add(start);
 
         String currentNode = findNodeLowestCost();
         while (currentNode != null && !currentNode.equals(end)) {
-            // Look at all nodes that we can travel to.
-            // - If a node is not in searchInfo, add it
-            // - If a node is in search info, and we can lower its distanceTravelled, update it
             ArrayList<MapData.Destination> connectedNodes = adjList.get(currentNode);
             for (MapData.Destination d : connectedNodes) {
                 double distance = d.distance() + searchInfo.get(currentNode).distanceSoFar;
@@ -86,7 +87,7 @@ public class AStar {
                     if (distance < nodeInfo.distanceSoFar) {
                         nodeInfo.distanceSoFar = distance;
                         nodeInfo.previousNode = currentNode;
-                        queue.add(d.node()); // Add into the queue, only if cost has been reduced
+                        queue.add(d.node());
                     }
                 } else {
                     NodeInfo nodeInfo = new NodeInfo(distance, distanceBetween(d.node(), end), currentNode);
@@ -98,17 +99,15 @@ public class AStar {
         }
 
         if (currentNode == null) {
-            return null; // no solution found
+            return null; //keine Lösung gefunden
         } else {
             return reconstructPath(start, end);
         }
     }
 
     /**
-     * Within searchInfo, find the next node to expand. We look at all nodes in the queue,
-     * and choose the one whose projected cost (sum of distanceSoFar and distanceToGoal)
-     * is the smallest. We remove the selected node from the queue.
-     * @return Name of node
+     * Methode, um den nächsten Knoten zu finden, der erweitert werden soll, basierend auf den niedrigsten geschätzten Kosten (bisherige Distanz + Heuristik).
+     * @return Der Name des Knotens mit den niedrigsten Kosten.
      */
     private static String findNodeLowestCost() {
         double shortestDistance = Double.MAX_VALUE;
@@ -125,8 +124,10 @@ public class AStar {
     }
 
     /**
-     * Reconstruct the path, from end badk to start.
-     * Then reverse it to give the path forward.
+     * Rekonstruiere den optimalen Pfad vom Startknoten zum Zielknoten
+     * @param start - Der Startknoten
+     * @param end - Der Zielknoten
+     * @return Eine Liste von Knoten, die den Pfad vom Start zum Ziel darstellen.
      */
     private static List<String> reconstructPath(String start, String end) {
         ArrayList<String> nodeList = new ArrayList<>();
@@ -142,10 +143,10 @@ public class AStar {
     }
 
     /**
-     * Return the distance between the end-node of the path and the stated goal.
-     * We calculate X*X + Y*Y, but we do not bother with the square root. Why?
-     * Because calculating the square-root is slow, and doesn't change anything
-     * for this heuristic. So we really return the *square* of the distance.
+     * Methode zur Berechnung der heuristischen Distanz zwischen einem gegebenen Knoten und dem Zielknoten.
+     * @param node - Der Startknoten
+     * @param goal - Der Zielknoten
+     * @return Die heuristische Distanz zwischen dem Knoten und dem Ziel.
      */
     private static double distanceBetween(String node, String goal) {
         MapData.GPS lastPos = nodeList.get(node);
