@@ -12,6 +12,7 @@ Dieses Projekt untersucht und vergleicht verschiedene Suchalgorithmen, wie Depth
     - **BreadthFirst.java**: Implementierung des Breitensuchalgorithmus.
     - **BestFirst.java**: Implementierung des Best-First-Algorithmus, welcher heuristische Informationen zur Wegfindung verwendet.
     - **AStar.java**: Implementierung des A*-Algorithmus, der sowohl heuristische als auch Pfadlängenkosten berücksichtigt, um effizientere Wege zu finden.
+    - **BeamSearch.java**: Implementierung des Beam-Search-Algorithmus, der eine begrenzte Anzahl von Pfaden gleichzeitig verfolgt, um die Suchbreite zu kontrollieren.
 - **MapData.java**: Diese Klasse liest die Knoten- und Kanteninformationen aus den CSV-Dateien und stellt die erforderlichen Datenstrukturen (z.B. Adjazenzlisten) für die Algorithmen bereit.
 - **Zeitmessung**: Bei jedem Algorithmus wird die Ausführungszeit gemessen, um deren Effizienz zu vergleichen.
 
