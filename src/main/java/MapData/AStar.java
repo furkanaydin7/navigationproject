@@ -4,6 +4,7 @@ import java.util.*;
 
 /**
  * Teile dieses Codes wurden aus dem Kurs-Repository "https://gitlab.fhnw.ch/bradley.richards/wi_softwareengineering_2023" von Bradley Richards verwendet.
+ * Kommentare wurden teilweise übernommen und in Deutsch übersetzt.
  */
 
 public class AStar {
@@ -127,7 +128,7 @@ public class AStar {
      * Rekonstruiere den optimalen Pfad vom Startknoten zum Zielknoten
      * @param start - Der Startknoten
      * @param end - Der Zielknoten
-     * @return Eine Liste von Knoten, die den Pfad vom Start zum Ziel darstellen.
+     * @return Eine Liste von Knoten, die den Pfad vom Start zum Ziel darstellen
      */
     private static List<String> reconstructPath(String start, String end) {
         ArrayList<String> nodeList = new ArrayList<>();
@@ -143,10 +144,10 @@ public class AStar {
     }
 
     /**
-     * Methode zur Berechnung der heuristischen Distanz zwischen einem gegebenen Knoten und dem Zielknoten.
+     * Methode zur Berechnung der heuristischen Distanz zwischen einem gegebenen Knoten und dem Zielknoten
      * @param node - Der Startknoten
      * @param goal - Der Zielknoten
-     * @return Die heuristische Distanz zwischen dem Knoten und dem Ziel.
+     * @return Die heuristische Distanz zwischen dem Knoten und dem Ziel
      */
     private static double distanceBetween(String node, String goal) {
         MapData.GPS lastPos = nodeList.get(node);

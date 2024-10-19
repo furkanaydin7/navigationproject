@@ -6,6 +6,7 @@ import java.util.Map;
 
 /**
  * Teile dieses Codes wurden aus dem Kurs-Repository "https://gitlab.fhnw.ch/bradley.richards/wi_softwareengineering_2023" verwendet.
+ * Kommentare wurden teilweise übernommen und in Deutsch übersetzt.
  */
 public class BestFirst {
 
@@ -38,9 +39,7 @@ public class BestFirst {
         printPath(path.nodes);
     }
 
-    /**
-     * Methode zum Ausgeben des Pfades
-     */
+    //Methode zum Ausgeben des Pfades
     private static void printPath(ArrayList<String> path) {
         System.out.print("Final solution: ");
         for (String node : path) System.out.printf("%s ", node);
@@ -48,9 +47,9 @@ public class BestFirst {
     }
 
     /**
-     * Methode zur Implementierung des Best-First-Algorithmus.
-     * @param start - Der Startknoten.
-     * @param end - Der Zielknoten.
+     * Methode zur Implementierung des Best-First-Algorithmus
+     * @param start - Der Startknoten
+     * @param end - Der Zielknoten
      * @return Der Pfad vom Start zum Ziel als Objekt der Klasse Path
      */
     private static Path bestFirst(String start, String end) {
