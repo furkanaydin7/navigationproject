@@ -7,7 +7,7 @@ import java.util.PriorityQueue;
 
 public class BeamSearch {
     private static final Map<String, ArrayList<MapData.Destination>> adjList = new HashMap<>();
-    private static final int BEAM_WIDTH = 2; 
+    private static final int BEAM_WIDTH = 3;
 
     public static void main(String[] args) {
         try {
@@ -17,7 +17,7 @@ public class BeamSearch {
             return;
         }
         long startTime = System.nanoTime(); // Start time
-        ArrayList<String> path = beamSearch("Aarau/Bahnhofstrasse/1", "Aarau/Bachstrasse/1");
+        ArrayList<String> path = beamSearch("Suhr6", "Aarau/Herzogstrasse/1");
         long endTime = System.nanoTime(); // End time
 
         long duration = (endTime - startTime);

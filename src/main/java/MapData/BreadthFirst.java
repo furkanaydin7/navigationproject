@@ -17,7 +17,7 @@ public class BreadthFirst {
         }
 
         long startTime = System.nanoTime(); // Start time
-        ArrayList<String> path = breadthFirst("Lausanne1z", "Basel/Falknerstrasse/1");
+        ArrayList<String> path = breadthFirst("Suhr6", "Aarau/Herzogstrasse/1");
         long endTime = System.nanoTime(); // End time
 
         long duration = (endTime - startTime);

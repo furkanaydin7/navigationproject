@@ -29,7 +29,7 @@ public class BestFirst {
         nodeList = data.getNodes();
 
         long startTime = System.nanoTime(); // Start Zeit
-        Path path = bestFirst("Lausanne1z", "Basel/Falknerstrasse/1");//Pfad: Start - Ziel (manuell zu ändern)
+        Path path = bestFirst("Suhr6", "Aarau/Herzogstrasse/1");//Pfad: Start - Ziel (manuell zu ändern)
         long endTime = System.nanoTime(); // End Zeit
 
         //Berechnung der Runtime
