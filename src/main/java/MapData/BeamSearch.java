@@ -16,23 +16,20 @@ public class BeamSearch {
             System.err.println("Error initializing map data: " + e.getMessage());
             return;
         }
-        long startTime = System.nanoTime(); // Start Zeit
+        long startTime = System.nanoTime(); // Start time
         ArrayList<String> path = beamSearch("Aarau/Bahnhofstrasse/1", "Aarau/Bachstrasse/1");
-        long endTime = System.nanoTime(); // End Zeit
+        long endTime = System.nanoTime(); // End time
 
-        //Berechnung der Runtime
         long duration = (endTime - startTime);
         System.out.println("Dauer: " + duration + " Nanosekunden");
         printPath(path);
     }
 
-    //Methode zur Initialisierung der Kartendaten
     private static void initMapData() throws Exception {
         MapData mapData = new MapData();
         adjList.putAll(mapData.getAdjacencyList());
     }
 
-    //Methode zum Ausgeben des Pfades
     private static void printPath(ArrayList<String> path) {
         if (path == null) {
             System.out.println("No path found.");
@@ -43,12 +40,6 @@ public class BeamSearch {
         System.out.println();
     }
 
-    /**
-     * Methode zur Implementierung des Beam search
-     * @param start - Der Startknoten
-     * @param end - Der Zielknoten
-     * @return Der Pfad vom Start zum Ziel als String ArrayList
-     */
     private static ArrayList<String> beamSearch(String start, String end) {
         PriorityQueue<ArrayList<String>> paths = new PriorityQueue<>((a, b) -> a.size() - b.size());
         ArrayList<String> startingPath = new ArrayList<>();
@@ -79,13 +70,12 @@ public class BeamSearch {
                 }
             }
 
-            // Fügt BEAM_WIDTH Pfade zur Warteschlange
             int count = 0;
             while (!nextPaths.isEmpty() && count < BEAM_WIDTH) {
                 paths.add(nextPaths.poll());
                 count++;
             }
         }
-        return null;//Kein Pfad gefunden
+        return null;
     }
 }

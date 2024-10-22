@@ -4,10 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Teile dieses Codes wurden aus dem Kurs-Repository "https://gitlab.fhnw.ch/bradley.richards/wi_softwareengineering_2023" verwendet.
- * Kommentare wurden teilweise übernommen und in Deutsch übersetzt.
- */
 public class BreadthFirst {
 
     private static final Map<String, ArrayList<MapData.Destination>> adjList = new HashMap<>();
@@ -20,45 +16,39 @@ public class BreadthFirst {
             return;
         }
 
-        long startTime = System.nanoTime(); // Start Zeit
+        long startTime = System.nanoTime(); // Start time
         ArrayList<String> path = breadthFirst("Lausanne1z", "Basel/Falknerstrasse/1");
-        long endTime = System.nanoTime(); // End Zeit
+        long endTime = System.nanoTime(); // End time
 
-        //Berechnung der Runtime
         long duration = (endTime - startTime);
         System.out.println("Dauer: " + duration + " Nanosekunden");
         printPath(path);
     }
 
-    //Methode zur Initialisierung der Kartendaten
     private static void initMapData() throws Exception {
         MapData mapData = new MapData();
         adjList.putAll(mapData.getAdjacencyList());
     }
 
-    //Methode zum Ausgeben des Pfades
+
     private static void printPath(ArrayList<String> path) {
         System.out.print("Final solution: ");
         for (String node : path) System.out.printf("%s ", node);
         System.out.println();
     }
 
-    /**
-     * Methode zur Implementierung des Breadth first
-     * @param start - Der Startknoten
-     * @param end - Der Zielknoten
-     * @return Der Pfad vom Start zum Ziel als ArrayList von Strings
-     */
     private static ArrayList<String> breadthFirst(String start, String end) {
         ArrayList<ArrayList<String>> paths = new ArrayList<>();
         ArrayList<String> startingPath = new ArrayList<>();
         startingPath.add(start);
-        paths.add(startingPath);
+        paths.add(startingPath); // Add starting node to path
 
         boolean solutionFound = false;
         while (!solutionFound && paths.size() > 0) {
+            // Remove the first element from the paths
             ArrayList<String> oldPath = paths.remove(0);
 
+            // Extend it in all possible ways, adding each new path to the end of the list
             String current = oldPath.get(oldPath.size() - 1);
             ArrayList<MapData.Destination> connectedNodes = adjList.get(current);
             if (connectedNodes != null) {
@@ -70,12 +60,12 @@ public class BreadthFirst {
                         paths.add(newPath);
                         if (nextNode.equals(end)) {
                             solutionFound = true;
-                            return newPath;
+                            return newPath; // Return the found path
                         }
                     }
                 }
             }
         }
-        return null;// Kein Pfad gefunden
+        return null;
     }
 }
