@@ -7,7 +7,8 @@ import java.util.PriorityQueue;
 
 public class BeamSearch {
     private static final Map<String, ArrayList<MapData.Destination>> adjList = new HashMap<>();
-    private static final int BEAM_WIDTH = 3;
+    //private static final int BEAM_WIDTH = 3;
+    private static final long MAX_RUNTIME_NANOSECONDS = 10000000000L; // 10 Sekunden
 
     public static void main(String[] args) {
         try {
@@ -17,11 +18,21 @@ public class BeamSearch {
             return;
         }
         long startTime = System.nanoTime(); // Start time
-        ArrayList<String> path = beamSearch("Suhr6", "Aarau/Herzogstrasse/1");
+        //ArrayList<String> path = beamSearch("Suhr6", "Aarau/Herzogstrasse/1");
+        ArrayList<String> path = null;
+        int beamWidth = 2;
+        while (System.nanoTime() - startTime < MAX_RUNTIME_NANOSECONDS) {
+            path = beamSearch("Lausanne1z", "Basel/Falknerstrasse/1", beamWidth);
+            if (path != null) {
+                break;
+            }
+            beamWidth++;
+        }
         long endTime = System.nanoTime(); // End time
 
         long duration = (endTime - startTime);
         System.out.println("Dauer: " + duration + " Nanosekunden");
+        System.out.println("Verwendete Beam Width: " + beamWidth);
         printPath(path);
     }
 
@@ -40,7 +51,7 @@ public class BeamSearch {
         System.out.println();
     }
 
-    private static ArrayList<String> beamSearch(String start, String end) {
+    private static ArrayList<String> beamSearch(String start, String end, int beamWidth) {
         PriorityQueue<ArrayList<String>> paths = new PriorityQueue<>((a, b) -> a.size() - b.size());
         ArrayList<String> startingPath = new ArrayList<>();
         startingPath.add(start);
@@ -71,7 +82,7 @@ public class BeamSearch {
             }
 
             int count = 0;
-            while (!nextPaths.isEmpty() && count < BEAM_WIDTH) {
+            while (!nextPaths.isEmpty() && count < beamWidth) {
                 paths.add(nextPaths.poll());
                 count++;
             }
