@@ -29,7 +29,7 @@ public class AStar {
         nodeList = data.getNodes();
 
         long startTime = System.nanoTime(); // Start Zeit
-        List<String> path = aStar("Suhr6", "Aarau/Herzogstrasse/1");//Pfad: Start - Ziel (manuell zu ändern)
+        List<String> path = aStar("Basel/Petersgraben/2", "Lausanne1d");//Pfad: Start - Ziel (manuell zu ändern)
         long endTime = System.nanoTime(); // End Zeit
 
         //Berechnung der Runtime
