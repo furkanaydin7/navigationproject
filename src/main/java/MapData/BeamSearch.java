@@ -7,7 +7,7 @@ import java.util.PriorityQueue;
 
 public class BeamSearch {
     private static final Map<String, ArrayList<MapData.Destination>> adjList = new HashMap<>();
-    private static final int BEAM_WIDTH = 3;
+    private static final int BEAM_WIDTH = 2;
 
     public static void main(String[] args) {
         try {
