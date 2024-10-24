@@ -52,6 +52,7 @@ public class BeamSearch {
     }
 
     private static ArrayList<String> beamSearch(String start, String end, int beamWidth) {
+        // PriorityQueue, um die Pfade basierend auf ihrer Länge zu sortieren
         PriorityQueue<ArrayList<String>> paths = new PriorityQueue<>((a, b) -> a.size() - b.size());
         ArrayList<String> startingPath = new ArrayList<>();
         startingPath.add(start);
@@ -60,19 +61,23 @@ public class BeamSearch {
         while (!paths.isEmpty()) {
             PriorityQueue<ArrayList<String>> nextPaths = new PriorityQueue<>((a, b) -> a.size() - b.size());
 
+            // Alle aktuellen Pfade durchgehen
             while (!paths.isEmpty()) {
-                ArrayList<String> currentPath = paths.poll();
+                ArrayList<String> currentPath = paths.poll(); // kürzesten Pfad nehmen
                 String currentNode = currentPath.get(currentPath.size() - 1);
 
                 if (currentNode.equals(end)) {
                     return currentPath;
                 }
 
+                // Nachbarn des aktuellen Knotens holen
                 ArrayList<MapData.Destination> neighbors = adjList.get(currentNode);
                 if (neighbors != null) {
                     for (MapData.Destination neighbor : neighbors) {
                         String nextNode = neighbor.node();
+                        // Prüfen, ob der Nachbar bereits im Pfad enthalten ist
                         if (!currentPath.contains(nextNode)) {
+                            // Neuen Pfad erstellen und zur Liste der nächsten Pfade hinzufügen
                             ArrayList<String> newPath = new ArrayList<>(currentPath);
                             newPath.add(nextNode);
                             nextPaths.add(newPath);
@@ -81,6 +86,7 @@ public class BeamSearch {
                 }
             }
 
+            // Die besten Pfade auswählen
             int count = 0;
             while (!nextPaths.isEmpty() && count < beamWidth) {
                 paths.add(nextPaths.poll());
