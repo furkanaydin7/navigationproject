@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Teile dieses Codes wurden aus dem Kurs-Repository "https://gitlab.fhnw.ch/bradley.richards/wi_softwareengineering_2023" verwendet.
+ * Einige Code-Teile wurden von ChatGPT umgeschrieben, um die Edges und Nodes von unseren csv-Dateien zu holen.
+ */
 public class DepthFirst {
 
     private static final Map<String, ArrayList<MapData.Destination>> adjList = new HashMap<>();
